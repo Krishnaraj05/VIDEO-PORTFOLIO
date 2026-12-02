@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>KRISH SKILL TRACKER</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, plain and friendly for a non-technical reader
+   IDEA a personal video-editing portfolio and logbook: what I made, how, and what to learn next
+   PICTURE the wall of video thumbnails that play on click
+   COLOUR navy band on top, white below, blue lead, green and orange accents
+   TYPE Poppins headings + Inter text
+   LAYOUT title, figures and gallery on navy; sections as two columns on laptop, one on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1528);--ink:light-dark(#13254A,#e8eefa);--soft:light-dark(#F6F8FC,#16213a);--line:light-dark(#e3e9f3,#26334f);--mute:light-dark(#5b6a86,#9fb0cf);--blue:#2492D2;--green:#82C341;--dgreen:light-dark(#0A9142,#5fd08a);--orange:#E97A22;--navy:#13254A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:#13254A;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.hero h1{font-size:clamp(32px,5vw,48px)}
+.hero p{margin:8px 0 0;color:#c9d6ee;max-width:60ch}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
+.upd{display:inline-block;margin-top:14px;background:var(--green);color:#13254A;font-weight:600;padding:5px 14px;border-radius:20px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:700 clamp(28px,4vw,40px)/1 Poppins,sans-serif;color:#fff}
+.stat span{color:#c9d6ee;font-size:14px}
+.stat:nth-child(1) b{color:#6fc0ee}.stat:nth-child(2) b{color:var(--green)}.stat:nth-child(3) b{color:#f4a35d}
+.gal{margin-top:28px}
+.gal h3{font-size:15px;font-weight:600;color:#c9d6ee;margin-bottom:10px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.vcard{background:#fff;color:#13254A;border-radius:12px;overflow:hidden;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column}
+.vcard .th{position:relative;aspect-ratio:9/12;background:#0b1530 center/cover no-repeat}
+.vcard .th::after{content:"";position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:rgba(19,37,74,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/26px no-repeat;transition:transform .15s}
+.vcard:hover .th::after{transform:scale(1.12)}
+.vcard .len{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:1px 6px;border-radius:6px}
+.vcard .cap{padding:8px 10px 10px;font-size:13px;line-height:1.35}
+.vcard .cap b{display:block;font-size:14px}
+.vcard .cap i{font-style:normal;color:#5b6a86}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;margin-top:4px}
+.c-brand{background:#e1f0fa;color:#1a6fa3}.c-practice{background:#eaf6df;color:#3d7a16}.c-rejected{background:#fde7d6;color:#b55410}
+.new{background:var(--soft);border-left:5px solid var(--green);border-radius:8px;padding:14px 18px}
+.new h2{font-size:20px;margin-bottom:6px}
+.new ul{margin:0;padding-left:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+section h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px;padding-bottom:8px;border-bottom:3px solid var(--blue)}
+.lead{color:var(--mute);margin:6px 0 14px}
+h3.sub{font-size:16px;color:var(--blue);margin:18px 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600}
+.row span{color:var(--mute)}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
+/* before after */
+.ba{display:grid;gap:18px}
+.pair{background:var(--soft);border-radius:14px;padding:14px}
+.pair h3{font-size:17px;margin-bottom:4px}
+.pair p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center}
+.pv figure{margin:0}
+.pv figcaption{font-size:13px;font-weight:600;margin-bottom:4px}
+.pv video{width:100%;aspect-ratio:9/16;max-height:300px;background:#000;border-radius:10px;display:block}
+.arrow{font:700 22px Poppins,sans-serif;color:var(--blue);text-align:center}
+/* chart */
+.chart{display:grid;gap:14px}
+.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center}
+.mrow b{font-size:14px}
+.bars{display:grid;gap:5px}
+.bar{height:22px;border-radius:5px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;min-width:fit-content}
+.b1{background:var(--blue)}.b2{background:var(--green);color:#13254A}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* meter */
+.meter{display:flex;gap:4px;align-items:center}
+.meter i{width:14px;height:8px;border-radius:3px;background:var(--line)}
+.lv1 i:nth-child(-n+1),.lv2 i:nth-child(-n+2),.lv3 i:nth-child(-n+3){background:var(--blue)}
+.lv3 i{background:var(--green)!important}
+.lvt{font-size:12px;color:var(--mute);white-space:nowrap;margin-left:6px}
+.sumlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 4px}
+.sumlv div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.sumlv b{display:block;font:700 26px/1.1 Poppins,sans-serif;color:var(--ink)}
+.srow{grid-template-columns:minmax(0,14em) minmax(0,1fr) auto auto;align-items:center}
+.fbtn,.cbtn,.vacts button,.vacts a{font:600 14px Inter,sans-serif;border:1px solid var(--blue);color:var(--blue);background:transparent;border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+.fbtn:hover,.cbtn:hover,.vacts button:hover,.vacts a:hover{background:var(--blue);color:#fff}
+.nofile{font-size:13px;color:var(--mute);white-space:nowrap}
+.flow{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.flow li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:var(--soft);border-radius:10px;padding:10px 12px}
+.flow li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:600 14px/30px Poppins,sans-serif;text-align:center}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sw i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px;color:var(--mute)}
+.sw i::before{content:"";width:18px;height:18px;border-radius:5px;background:var(--c);border:1px solid var(--line)}
+.rules{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rules li{border-left:5px solid var(--orange);background:var(--soft);border-radius:8px;padding:10px 14px}
+.todo li{margin:4px 0}
+input#q{width:100%;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);margin-bottom:6px}
+/* dialogs */
+dialog{width:min(900px,94vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,18,40,.6)}
+.vhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.vhead h3{font-size:18px;overflow-wrap:anywhere}
+.vacts{display:flex;gap:8px;flex-wrap:wrap}
+#vbody{margin:0;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Consolas,monospace;max-height:calc(90vh - 70px);overflow:auto}
+.play{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;padding:16px 18px;max-height:calc(90vh - 70px);overflow:auto}
+.play video{max-height:72vh;max-width:100%;border-radius:10px;background:#000;display:block}
+.how dl{margin:0;display:grid;gap:10px}
+.how dt{font-weight:600;font-size:14px;color:var(--blue)}
+.how dd{margin:0;font-size:15px}
+.foot{color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:860px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr)}.play video{margin:0 auto;max-height:60vh}}
+@media(max-width:560px){.row,.srow{grid-template-columns:minmax(0,1fr);gap:4px}.srow .fbtn{justify-self:start}.stats{gap:8px}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.pv{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.vcard .th::after{transition:none}}
+</style>
+
+<header class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Video Editing Skills Tracker</h1>
+      <p>My video editing journey with Claude: the videos I made, how I made them, and the skills I'm building.</p>
+      <span class="upd" id="upd"></span>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="gal"><h3>My videos (tap to watch and see how it was made)</h3><div class="vids" id="vids"></div></div>
+</div></header>
+
+<div class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="new"><h2>New since last update</h2><ul id="new"></ul></div>
+</div></div>
+
+<div class="band"><div class="wrap grid2">
+  <section>
+    <h2>Before → after</h2>
+    <p class="lead">The raw clips I started with, next to the finished edit.</p>
+    <div class="ba" id="ba"></div>
+  </section>
+  <section>
+    <h2>Monthly progress</h2>
+    <p class="lead">Videos finished and different skills used each month.</p>
+    <div class="legend"><span><i style="background:var(--blue)"></i>Videos finished</span><span><i style="background:var(--green)"></i>Skills used</span></div>
+    <div class="chart" id="chart" style="margin-top:12px"></div>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <section>
+    <h2>All video skills and my level</h2>
+    <p class="lead">How often I've used each skill so far. <b>Tried</b> = used once. <b>Getting there</b> = used in 2 projects. <b>Confident</b> = used in 3 or more.</p>
+    <div class="sumlv" id="sumlv"></div>
+    <input id="q" type="search" placeholder="Search a skill, e.g. captions, logo, silence" aria-label="Search skills">
+    <div id="skills"></div>
+    <p><span class="tag">Not used</span> Canva, ManyMotions and HeyGen need sign-in or paid credits, so I skip them.</p>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap grid2">
+  <section>
+    <h2>My editing steps</h2>
+    <p class="lead">The same 7 steps work for any brand.</p>
+    <ol class="flow" id="flow"></ol>
+    <h2 style="margin-top:30px">Lessons learned</h2>
+    <ul class="rules" id="rules" style="margin-top:12px"></ul>
+  </section>
+  <section>
+    <h2>Tools on my computer</h2>
+    <div id="tools"></div>
+    <p><span class="tag">Not installed</span> ImageMagick (not needed)</p>
+    <h2 style="margin-top:30px">Brand kits</h2>
+    <h3 class="sub">Kanakkupillai (work)</h3>
+    <div id="kp"></div>
+    <div class="sw" id="sw" style="margin-top:10px"></div>
+    <div class="row"><b>Fonts</b><span>Poppins for headings, Inter for text</span></div>
+    
+    <p class="lead" style="margin-top:12px">Any other brand: give Claude its name, colours, fonts and logo file. Claude can also make a brand skill for it.</p>
+    <h2 style="margin-top:30px">Next to do</h2>
+    <ul class="todo" id="todo"></ul>
+  </section>
+</div></div>
+
+<dialog id="viewer" aria-labelledby="vtitle">
+  <div class="vhead"><h3 id="vtitle">Skill file</h3><div class="vacts"><button id="vcopy" type="button">Copy text</button><a id="vopen" href="#" target="_blank" rel="noopener">Open file</a><button class="close" type="button">Close</button></div></div>
+  <pre id="vbody"></pre>
+</dialog>
+<dialog id="player" aria-labelledby="ptitle">
+  <div class="vhead"><h3 id="ptitle">Video</h3><div class="vacts"><button class="close" type="button">Close</button></div></div>
+  <div class="play"><video id="pvid" controls playsinline preload="metadata"></video><div class="how" id="phow"></div></div>
+</dialog>
+
+<footer class="band foot">Updated on the 15th and the last day of every month. Videos here are small preview copies.</footer>
+
+<script>
+{
+const D={
+ updated:"Updated 2 December 2026",
+ newItems:["Video gallery: tap any video to watch it and see how it was made","Before → after comparisons from raw clips","Skill level meter and monthly progress chart"],
+ videos:[
+  {f:"private-limited-company-explainer",t:"Private Limited Company explainer",d:"23 Nov",tag:"brand",how:{what:"Cake-shop stickman story that explains what a private limited company is.",skills:"Not recorded (made outside Claude Code, before this tracker). Probably the stickman explainer skill.",feedback:"A second, final cut was made the same day."}},
+  {f:"private-limited-company",t:"Private Limited Company (final)",d:"23 Nov",tag:"brand",how:{what:"Final cut of the cake-shop explainer.",skills:"Not recorded (made outside Claude Code)."}},
+  {f:"shopkeeper-gst-ad-aligned",t:"Shopkeeper GST ad",d:"24 Nov",tag:"brand",how:{what:"Short GST ad built from three AI shopkeeper clips.",skills:"Not recorded (made outside Claude Code).",tools:"Raw clips: DEMO SOURCE → GST RES"}},
+  {f:"kanakkupillai-explainer-9x16",t:"Tax filing stickman explainer",d:"26 Nov",tag:"brand",how:{what:"Stickman explainer about tax filing.",skills:"Not recorded (made in Claude outside Claude Code). Probably kp-cinematic-stickman-explainer."}},
+  {f:"intro",t:"Intro ad: AI clips + SFX + music",d:"26 Nov",tag:"brand",how:{what:"48-second ad cut from 7 AI clips to an ElevenLabs narration.",skills:"No skill. Direct editing.",tools:"FFmpeg, faster-whisper, sound effects and music made in Python",steps:"1. Transcribed the narration and looked at every clip. 2. Trimmed each clip to land on the narration and added sound effects under the voice. 3. Added a music bed.",time:"About 8 minutes",feedback:"I asked for music after the first version, so a music bed was added."}},
+  {f:"stickman-intro",t:"Stickman intro",d:"26 Nov",tag:"brand",how:{what:"Stickman-style brand intro.",skills:"Not recorded (made outside Claude Code). Probably kp-cinematic-stickman-explainer."}},
+  {f:"kanakkupillai-motion-ad",t:"Motion graphics ad",d:"26 Nov",tag:"brand",how:{what:"The same ad rebuilt as full motion graphics in 1080×1920.",skills:"hyperframes",tools:"HyperFrames + GSAP, FFmpeg (loudness −14 LUFS), Python sound effects",steps:"1. Wrote a timed plan and 7 animated scenes matching the narration. 2. Made new sound effects and a mix with the music dipping under the voice. 3. Checked snapshots, fixed issues, rendered.",time:"About 14 minutes"}},
+  {f:"kanakkupillai-reel",t:"18-second brand intro reel",d:"27 Nov",tag:"brand",how:{what:"Clean, light corporate brand intro. This became the template inside the Kanakkupillai brand skill.",skills:"skill-creator (built pro-motion-graphics), then pro-motion-graphics",tools:"HyperFrames, music beat-synced at 128 BPM",steps:"1. Built the pro-motion-graphics skill and tested it on a demo reel. 2. I picked 'Brand intro' and 'Clean light corporate'. 3. Built, fixed contrast, rendered.",time:"About 10 minutes (38 with building the skill)",feedback:"\"Looks great\" (approved 30 Nov)."}},
+  {f:"demo-reel",t:"Motion graphics demo reel",d:"27 Nov",tag:"practice",how:{what:"15-second test reel to try the new pro-motion-graphics skill.",skills:"pro-motion-graphics",tools:"HyperFrames, beat-synced music"}},
+  {f:"kp-registration",t:"Company registration (cut-paper)",d:"27 Nov",tag:"brand",how:{what:"40-second 16:9 cut-paper style explainer about company registration.",skills:"animate",tools:"faster-whisper, Playwright, FFmpeg, music written in code",time:"About 80 minutes (30 of it waiting for the voice file)",feedback:"\"Looks good\"."}},
+  {f:"gst-itc-crosshatch",t:"GST input tax credit (crosshatch)",d:"27 Nov",tag:"practice",how:{what:"30-second 9:16 demo in a hand-drawn crosshatch ink style.",skills:"animate",tools:"Code animation rendered to MP4",time:"About 35 minutes"}},
+  {f:"kanakkupillai-compliance-partner-v5-9x16",t:"Compliance partner v5",d:"1 Dec",tag:"brand",how:{what:"Stickman 'compliance partner' explainer, version 5.",skills:"Not recorded (made outside Claude Code). Probably kp-cinematic-stickman-explainer."}},
+  {f:"kp-launch-video",t:"Launch film 16:9",d:"1 Dec",tag:"brand",how:{what:"47-second music-only launch film, recreated in our brand from a reference video.",skills:"HyperFrames (+ media-use for music and images); brand rules from kanakkupillai-brand",tools:"HyperFrames, FFmpeg, website photos, catalogue music",steps:"1. Studied 95 frames of the reference. 2. Agreed the text and length (about 45 s, music only). 3. Built 8 scenes on the music's beat grid.",time:"About 42 minutes",feedback:"5–11 s felt slow (same background, little animation). Only that part was reworked, then \"Perfect now\"."}},
+  {f:"kp-launch-with-voice",t:"Launch film with voice",d:"1 Dec",tag:"brand",how:{what:"The same launch film with a female voice-over and the music dipping under it.",skills:"HyperFrames",tools:"Kokoro free offline voices, HyperFrames, FFmpeg ducking",steps:"1. Generated each voice line so it lands on its on-screen word. 2. Ducked the music and rendered. 3. Re-voiced with a better voice.",time:"About 37 minutes",feedback:"First voice (Indian female, hf_alpha) was \"so bad\". Switched to af_heart (American female)."}},
+  {f:"kanakkupillai-compliance-partner-v6-9x16",t:"Compliance partner v6",d:"2 Dec",tag:"brand",how:{what:"Version 6 of the compliance partner explainer.",skills:"Not recorded (made outside Claude Code)."}},
+  {f:"kanakkupillai-compliance-partner-v7-9x16",t:"Compliance partner v7",d:"2 Dec",tag:"brand",how:{what:"Version 7, the latest.",skills:"Not recorded (made outside Claude Code)."}}
+ ],
+ lens:{"private-limited-company-explainer":"1:12","private-limited-company":"1:12","shopkeeper-gst-ad-aligned":"0:33","kanakkupillai-explainer-9x16":"0:49","intro":"0:49","stickman-intro":"0:49","kanakkupillai-motion-ad":"0:49","kanakkupillai-reel":"0:18","demo-reel":"0:15","kp-registration":"0:40","gst-itc-crosshatch":"0:30","kanakkupillai-compliance-partner-v5-9x16":"0:49","kp-launch-video":"0:47","kp-launch-with-voice":"0:47","kanakkupillai-compliance-partner-v6-9x16":"0:49","kanakkupillai-compliance-partner-v7-9x16":"0:49"},
+ pairs:[
+  {t:"AI clips → finished ad",p:"7 separate AI clips and a narration track became one ad with sound effects and music.",a:"raw-intro-clips",b:"intro"},
+  {t:"Shopkeeper clips → GST ad",p:"3 AI shopkeeper clips (most likely the source) became a short GST ad.",a:"raw-gst-clips",b:"shopkeeper-gst-ad-aligned"}
+ ],
+ months:[["Nov 2026",14,6],["Dec 2026",5,4]],
+ kp:[["kanakkupillai-brand","Brand kit: logo, colours, fonts, tone, approved facts, reel template",0],["kp-cinematic-stickman-explainer","Animated stickman explainers from a voice-over MP3",0],["kp-shorts-script-writer","Scripts for Reels and YouTube Shorts",0],["kp-youtube-long-script-writer","Scripts for long YouTube videos",0]],
+ colours:[["Blue","#2492D2"],["Green","#82C341"],["Deep green","#0A9142"],["Orange","#E97A22"],["Navy","#13254A"],["Light bg","#F6F8FC"]],
+ flow:[["Script","Write or paste the script (any script-writer skill, or Claude directly)"],["Transcript","faster-whisper makes word-by-word timings"],["Clean the footage","cut-silences, then cut-mistakes (I approve each cut)"],["Plan the visuals","video-storytelling and hyperframes-video-beats"],["Build graphics","pro-motion-graphics, HyperFrames and GSAP, plus a brand kit if there is one"],["Sound","Sound effects and a music bed, mixed separately"],["Render and check","HyperFrames makes the MP4, Claude checks frames and sound levels"]],
+ tools:[["FFmpeg 9","Cuts, joins, resizes and exports video and audio"],["HyperFrames 0.9.98","Turns animations into MP4 videos"],["Node.js 26 + npm","Runs HyperFrames"],["Playwright","Hidden browser that films the animations"],["GSAP","Makes text and logos move smoothly"],["Python 3.12","Runs the helper programs below"],["faster-whisper","Speech to text, captions"],["edge-tts","Free AI voice-over (online)"],["Kokoro","Free AI voices that run offline (used for the launch film)"],["MoviePy","Simple video editing"],["OpenCV","Looks inside video frames"],["PySceneDetect","Finds shot changes"],["pydub, SciPy, NumPy","Silence detection, SFX, music mixing, lip-sync checks"],["Pillow","Image editing"],["yt-dlp","Downloads reference videos"],["Git","Keeps file versions"],["Edge / Chrome","Previews and PDF printing"]],
+ rules:["Free tools only. No paid services, credits or stock. Claude works on its own and reports back.","Never slow down talking-head clips to fit a voice-over. Show the face only where lips truly match.","Sound effects must be clearly audible, with background music that drops under the voice. Final loudness −14 LUFS.","Check AI-made logos and text for spelling mistakes before reusing them.","Keep every few seconds moving: if the background stays the same with little animation, the video feels slow.","Test voices before using them. Kokoro's af_heart voice sounded good; hf_alpha did not.","FFmpeg's text tool crashes on this PC, so text is drawn in HyperFrames.","Video Python tools live in Python 3.12."],
+ todo:["Try one new skill before the next update","Make one non-brand practice video"],
+ level:{"hyperframes":3,"pro-motion-graphics":2,"animate":2,"media-use":2,"kp-cinematic-stickman-explainer":2,"kanakkupillai-brand":1,"remotion-best-practices":1},
+ skills:[
+  ["Editing real footage",[["edit-video","Full edit of a long talking-head video",0],["short-form-edit","Reel, Short or ad with captions, B-roll, music, SFX",0],["cut-silences","Removes pauses and dead air",0],["cut-mistakes","Removes stutters, repeats and retakes",0],["video-storytelling","Plans the visual story",0],["hyperframes-video-beats","Times graphics and callouts to the speech",0],["watch-video","Claude watches a video and describes it (built-in)",0]]],
+  ["HyperFrames video engine",[["hyperframes","The core video engine: animations to MP4",0],["hyperframes-cli","Commands to preview, check and render",0],["hyperframes-registry","About 450 ready blocks: titles, transitions, charts",0],["make-a-video","Beginner-friendly: idea to finished MP4",0],["media-use","Free music, SFX, icons, voice-over, colour",0],["website-to-hyperframes","Video from a website link",0],["reverse-any-video","Rebuilds a reference video to edit",0],["remotion-to-hyperframes","Brings Remotion or other video code into HyperFrames",0],["remotion-best-practices","Remotion: a backup video-in-code tool",0]]],
+  ["Motion graphics styles",[["pro-motion-graphics","Agency-quality look, logo reveals",0],["animate","Paper-cut, sketch, pixel-art animations",0],["animated-svg","Animated diagrams and flowcharts",0],["motion-showreel","Brand reel cut to music",0],["product-launch-motion","Launch videos",0],["saas-motion-video","Service promo videos",0],["style-library","Reusable card and style templates",0],["style-sampling","New episode in a proven video style",0],["hyperframes-motion-library","Batch animated effects from a script",0],["short-form-video","Older Shorts template (legacy)",0],["reelforge","ReelForge pipeline (needs its own engine)",0],["design-engineering","Design taste: type, colour, motion",0],["huashu-design","Prototypes, slides and design reviews",0]]],
+  ["GSAP animation rules",[["gsap","GSAP basics for HyperFrames",0],["gsap-core","Core moves: to, from, easing, stagger",0],["gsap-timeline","Putting animations in order",0],["gsap-plugins","Extra effects: text split, SVG drawing, flip",0],["gsap-utils","Helper tools: clamp, random, snap",0],["gsap-performance","Keeping animations smooth",0],["gsap-scrolltrigger","Scroll-linked animation (websites)",0],["gsap-react","GSAP in React apps",0],["gsap-frameworks","GSAP in Vue and Svelte apps",0]]],
+  ["Brand: Kanakkupillai",[["kanakkupillai-brand","Brand kit for Kanakkupillai videos",0],["kp-cinematic-stickman-explainer","Animated stickman explainers",0],["kp-shorts-script-writer","Scripts for Reels and Shorts",0],["kp-youtube-long-script-writer","Scripts for long YouTube videos",0]]]
+ ]
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const LV=["Not yet","Tried","Getting there","Confident"];
+const row=([a,b])=>`<div class="row"><b>${esc(a)}</b><span>${esc(b)}</span></div>`;
+const lvl=n=>{const l=D.level[n]||0;return `<span class="meter lv${l}" title="${LV[l]}"><i></i><i></i><i></i><span class="lvt">${LV[l]}</span></span>`};
+const srow=([a,b,f])=>`<div class="row srow"><b>${esc(a)}</b><span>${esc(b)}</span>${lvl(a)}${f?`<button class="fbtn" data-f="${esc(a)}" type="button">View file</button>`:``}</div>`;
+const all=[...new Set(D.skills.flatMap(g=>g[1].map(s=>s[0])))];
+const nUsed=all.filter(n=>D.level[n]).length;
+$("upd").textContent=D.updated;
+$("stats").innerHTML=[[D.videos.length,"Videos made"],[nUsed+" / "+all.length,"Skills used so far"],[D.tools.length,"Tools installed"],[(D.months.at(-1)||[0,0])[1],"Videos this month"]].map(([n,l])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+const tagName={brand:"Brand work",practice:"Practice",rejected:"Rejected test"};
+$("vids").innerHTML=D.videos.map((v,i)=>`<button class="vcard" type="button" data-v="${i}"><span class="th" style="background-image:url('media/${esc(v.f)}.jpg')"><span class="len">${esc(D.lens[v.f]||"")}</span></span><span class="cap"><b>${esc(v.t)}</b><i>${esc(v.d)}</i><br><span class="chip c-${esc(v.tag)}">${esc(tagName[v.tag]||v.tag)}</span></span></button>`).join("");
+$("new").innerHTML=D.newItems.map(x=>`<li>${esc(x)}</li>`).join("");
+$("ba").innerHTML=D.pairs.map(p=>`<div class="pair"><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p><div class="pv"><figure><figcaption>Before (raw)</figcaption><video controls playsinline preload="none" poster="media/${esc(p.a)}.jpg" src="media/${esc(p.a)}.mp4"></video></figure><div class="arrow">→</div><figure><figcaption>After (final)</figcaption><video controls playsinline preload="none" poster="media/${esc(p.b)}.jpg" src="media/${esc(p.b)}.mp4"></video></figure></div></div>`).join("");
+const mx=Math.max(1,...D.months.flatMap(m=>[m[1],m[2]]));
+$("chart").innerHTML=D.months.map(([m,v,s])=>`<div class="mrow"><b>${esc(m)}</b><div class="bars"><div class="bar b1" style="width:${Math.max(8,v/mx*100)}%">${v} videos</div><div class="bar b2" style="width:${Math.max(8,s/mx*100)}%">${s} skills</div></div></div>`).join("");
+const c=[0,0,0,0];all.forEach(n=>c[D.level[n]||0]++);
+$("sumlv").innerHTML=[[c[3],"Confident"],[c[1]+c[2],"Tried or getting there"],[c[0],"Not yet"]].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join("");
+const drawSkills=q=>{q=(q||"").toLowerCase();$("skills").innerHTML=D.skills.map(([g,l])=>{const f=l.filter(([a,b])=>(a+" "+b).toLowerCase().includes(q));return f.length?`<h3 class="sub">${esc(g)}</h3>${f.map(srow).join("")}`:""}).join("")||`<p style="color:var(--mute)">No skill matches that word.</p>`};
+drawSkills("");
+$("q").addEventListener("input",e=>drawSkills(e.target.value));
+$("flow").innerHTML=D.flow.map(([a,b])=>`<li><div><b>${esc(a)}</b><br><span style="color:var(--mute)">${esc(b)}</span></div></li>`).join("");
+$("tools").innerHTML=D.tools.map(row).join("");
+$("kp").innerHTML=D.kp.map(row).join("");
+$("sw").innerHTML=D.colours.map(([n,cl])=>`<i style="--c:${esc(cl)}">${esc(n)} ${esc(cl)}</i>`).join("");
+$("rules").innerHTML=D.rules.map(x=>`<li>${esc(x)}</li>`).join("");
+$("todo").innerHTML=D.todo.map(x=>`<li>${esc(x)}</li>`).join("");
+const open=d=>{try{d.showModal()}catch(_){d.setAttribute("open","")}};
+const viewer=$("viewer"),player=$("player"),pvid=$("pvid");
+document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d)d.close()});d.querySelector(".close").addEventListener("click",()=>d.close())});
+player.addEventListener("close",()=>{pvid.pause();pvid.removeAttribute("src");pvid.load()});
+document.addEventListener("click",async e=>{
+ const v=e.target.closest(".vcard");
+ if(v){const x=D.videos[+v.dataset.v],h=x.how||{};$("ptitle").textContent=x.t+" · "+x.d;pvid.poster="media/"+x.f+".jpg";pvid.src="media/"+x.f+".mp4";
+  const items=[["What it is",h.what],["Skills used",h.skills],["Tools",h.tools],["How it was made",h.steps],["Time taken",h.time],["Feedback and changes",h.feedback]].filter(i=>i[1]);
+  $("phow").innerHTML=`<h3 style="font-size:17px;margin-bottom:10px">How I did it</h3>`+(items.length?`<dl>${items.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`:`<p style="color:var(--mute)">No notes yet.</p>`);
+  open(player);return}
+ const b=e.target.closest(".fbtn");
+ if(b){const n=b.dataset.f;$("vtitle").textContent=n;$("vbody").textContent="Loading…";$("vopen").href="skill-files/"+encodeURIComponent(n)+".md";$("vcopy").textContent="Copy text";open(viewer);
+  try{const r=await fetch("skill-files/"+encodeURIComponent(n)+".md");if(!r.ok)throw 0;$("vbody").textContent=await r.text()}catch(_){$("vbody").textContent="Could not load this file. Try again later."}return}
+ const cp=e.target.closest(".cbtn");
+ if(cp){const t=$(cp.dataset.copy).textContent,old=cp.textContent;try{await navigator.clipboard.writeText(t);cp.textContent="Copied ✓"}catch(_){cp.textContent="Copy failed: select the text instead";const el=$(cp.dataset.copy);el.hidden=false}setTimeout(()=>cp.textContent=old,1800)}
+});
+$("vcopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("vbody").textContent);$("vcopy").textContent="Copied ✓"}catch(_){$("vcopy").textContent="Copy failed"}});
+}
+</script>
