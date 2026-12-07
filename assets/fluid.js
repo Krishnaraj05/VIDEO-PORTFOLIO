@@ -122,11 +122,18 @@
     splat(x, y, Math.cos(a) * f, Math.sin(a) * f, color(1.75), C.SPLAT_RADIUS * 1.35); } };
   const pos = e => [e.clientX / innerWidth, 1 - e.clientY / innerHeight];
   // only a click or tap stirs the ink; moving or dragging the mouse does nothing
-  addEventListener("pointerdown", e => { if (e.target.closest("a,button,input,label,video,dialog,summary,.card,.pcard,.tile,.glass")) return; const [x, y] = pos(e); burst(x, y); }, { passive: true });
-  // a few soft bursts when the page opens, then an occasional drift so it never looks dead
+  // (taps on the empty parts of cards and panels count too, so the lower sections react like the top)
+  addEventListener("pointerdown", e => { if (e.target.closest("a,button,input,label,video,dialog,summary")) return; const [x, y] = pos(e); burst(x, y); }, { passive: true });
+  // a few soft bursts when the page opens, then an occasional drift so it never looks dead, wherever you are on the page
   for (let i = 0; i < 5; i++) setTimeout(() => burst(.15 + Math.random() * .7, .35 + Math.random() * .5, 3), 150 + i * 260);
-  setInterval(() => { if (!document.hidden && scrollY < innerHeight) { const x = Math.random(), y = .2 + Math.random() * .7;
+  setInterval(() => { if (!document.hidden) { const x = Math.random(), y = .2 + Math.random() * .7;
     splat(x, y, (Math.random() - .5) * 900, (Math.random() - .5) * 900, color(.9)); } }, 2600);
+  // scrolling into a new part of the page lets a soft wisp of ink in from the side (at most about once a second)
+  let lastY = scrollY, lastWisp = 0;
+  addEventListener("scroll", () => { const now = performance.now();
+    if (Math.abs(scrollY - lastY) > innerHeight * 0.45 && now - lastWisp > 1100) { lastY = scrollY; lastWisp = now;
+      const left = Math.random() < .5, x = left ? .04 + Math.random() * .12 : .84 + Math.random() * .12, y = .25 + Math.random() * .55;
+      splat(x, y, (left ? 1 : -1) * (380 + Math.random() * 300), (Math.random() - .5) * 400, color(1.1)); } }, { passive: true });
 
   // ---- loop ----
   let last = performance.now();
@@ -155,7 +162,5 @@
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
-  // full strength over the top of the page, softer further down so text stays easy to read
-  const dim = () => { canvas.style.opacity = String(Math.max(0.38, 1 - scrollY / (innerHeight * 1.2))); };
-  dim(); addEventListener("scroll", dim, { passive: true });
+  // the same full glow everywhere: the top of the page, lower sections and every page
 })();
