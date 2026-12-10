@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Krish · Work log</title>
+<meta name="description" content="Everything I've worked on, day by day: videos, tests, fixes, skills and design work.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=7a6219f1">
+<style>
+.head{padding:132px 0 10px}
+.head h1{font-size:clamp(36px,5.6vw,68px);font-weight:800;margin:14px 0 12px}
+.head h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#8ec5ff 55%,#3b82ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{color:var(--ink2);max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpis div{padding:18px 18px 16px}
+.kpis b{display:block;font:800 34px/1 var(--display)}
+.kpis span{display:block;margin-top:8px;font-size:13px;color:var(--mute);line-height:1.35}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{padding:22px 22px 20px;min-width:0}
+.panel h3{font-size:18px}
+.panel .sub{color:var(--mute);font-size:13px;margin:4px 0 16px;line-height:1.45}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}
+svg.ch text{font:500 11px var(--mono);fill:var(--mute)}
+svg.ch .v{fill:var(--ink);font-weight:600}
+svg.ch rect.b{transition:opacity .2s;filter:drop-shadow(0 0 5px rgba(59,130,255,.45))}
+.donut svg path{filter:drop-shadow(0 0 6px rgba(80,160,255,.55))}
+svg.ch g.col:hover rect.b{opacity:.75}
+
+.donut{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.donut svg{width:170px;flex:none}
+.donut ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;flex:1;min-width:180px}
+.donut li{display:flex;gap:10px;align-items:flex-start}
+.donut li i{flex:none;width:12px;height:12px;border-radius:4px;margin-top:5px}
+.donut li b{display:block;font:700 15px var(--display)}
+.donut li span{font-size:13px;color:var(--mute)}
+
+.tries{display:grid;gap:10px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.tr .nm{font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .n{font:600 12px var(--mono);color:var(--ink)}
+.tr .track{grid-column:1/-1;display:flex;gap:4px}
+.tr .track i{height:8px;flex:0 0 calc((100% - 16px)/5);border-radius:3px;background:linear-gradient(90deg,#1f4fd8,#3b82ff);opacity:.55}
+.tr .track i:last-child{opacity:1;background:linear-gradient(90deg,#5aa2ff,#9fe8ff);box-shadow:0 0 12px rgba(90,200,255,.75),0 0 2px #e6f7ff}
+
+.lessons{list-style:none;margin:0;padding:0 0 0 18px;border-left:1px solid var(--line2);display:grid;gap:14px;max-height:330px;overflow:auto}
+.lessons li{position:relative;font-size:14px;color:var(--ink2);line-height:1.5}
+.lessons li::before{content:"";position:absolute;left:-23px;top:6px;width:9px;height:9px;border-radius:50%;background:#7fd8ff;box-shadow:0 0 12px rgba(90,200,255,.85)}
+.lessons time{display:block;font:500 11px var(--mono);color:var(--mute);margin-bottom:2px}
+
+.filters{position:sticky;top:76px;z-index:20;display:flex;gap:6px;flex-wrap:wrap;padding:8px;margin-bottom:26px}
+.filters button{all:unset;cursor:pointer;padding:7px 13px;border-radius:999px;font:500 12px var(--mono);color:var(--ink2);border:1px solid transparent;white-space:nowrap}
+.filters button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.filters button[aria-pressed="true"]{color:#07080a;background:var(--ink)}
+.filters button em{font-style:normal;opacity:.6;margin-left:5px}
+
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:0 0 26px}
+.day .dt{position:sticky;top:150px;align-self:start}
+.day .dt b{display:block;font:800 22px/1.1 var(--display)}
+.day .dt span{font:500 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.items{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 18px;border-radius:var(--r2)}
+.it .k{display:inline-flex;align-items:center;gap:6px;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.it .k i{width:8px;height:8px;border-radius:50%}
+.it h3{font-size:16.5px;margin:6px 0 4px}
+.it p{color:var(--ink2);font-size:14px;line-height:1.5}
+.it dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:13.5px}
+.it dt{font:600 10.5px/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.it dd{margin:0;color:var(--ink2);line-height:1.5}
+.it dd.lr{color:#9fe8ff}
+.th{all:unset;cursor:pointer;position:relative;width:96px;height:96px;border-radius:12px;background:#0b0d11 center/cover;border:1px solid var(--line2);align-self:center;transition:transform .25s var(--ease),border-color .25s}
+.th:hover{transform:scale(1.05);border-color:#8ec5ff}
+.th::after{content:"▶";position:absolute;inset:auto 6px 6px auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:9px;background:rgba(0,0,0,.65);color:#fff}
+#vd video{width:100%;max-height:74vh;border-radius:14px;background:#000}
+/* months -> days */
+.months{display:grid;gap:14px}
+details.month{border-radius:var(--r)}
+details.month>summary{list-style:none;cursor:pointer;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center}
+details.month>summary::-webkit-details-marker,details.dr>summary::-webkit-details-marker{display:none}
+.mh h3{font-size:clamp(22px,2.6vw,30px)}
+.mstats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pm{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font:400 22px var(--mono);color:var(--acc);transition:transform .3s var(--ease)}
+details[open]>summary .pm{transform:rotate(45deg)}
+.strip{grid-column:1/-1;display:flex;gap:8px;overflow:hidden}
+.strip span{flex:none;width:64px;height:64px;border-radius:10px;background:#0b0d11 center/cover;border:1px solid var(--line)}
+details.month[open]>summary .strip{display:none}
+.mbody{padding:0 24px 24px}
+.hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.hl{position:relative;overflow:hidden;border-radius:var(--r2);border:1px solid rgba(142,197,255,.28);background:linear-gradient(160deg,rgba(59,130,255,.16),rgba(255,255,255,.02));min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;cursor:default}
+.hl .bgv{position:absolute;inset:0;background:center/cover;opacity:.38;transition:opacity .3s}
+.hl[data-vid]{cursor:pointer}.hl[data-vid]:hover .bgv{opacity:.6}
+.hl>*:not(.bgv){position:relative}
+.hl small{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9fe8ff;text-shadow:0 0 10px rgba(90,200,255,.7)}
+.hl b{display:block;font:700 15.5px/1.3 var(--display);margin-top:4px}
+.hl em{font-style:normal;font-size:12.5px;color:var(--ink2)}
+.lbl{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.days2{display:grid;gap:8px}
+details.dr{border:1px solid var(--line);border-radius:var(--r2);background:rgba(255,255,255,.02);transition:border-color .25s}
+details.dr[open]{border-color:var(--line2);background:rgba(255,255,255,.035)}
+details.dr>summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center}
+details.dr>summary:hover{background:rgba(255,255,255,.03)}
+.dd b{display:block;font:700 15px var(--display)}
+.dd span{font:500 10.5px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.dsum{min-width:0;font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsum i{font-style:normal;font:600 11px var(--mono);color:var(--acc);margin-right:8px}
+.dots{display:flex;gap:4px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%}
+.dbody2{padding:4px 14px 16px}
+.pvrow{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:thin}
+.pvc{all:unset;cursor:pointer;flex:none;width:150px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#0b0d11;transition:border-color .25s,transform .25s var(--ease)}
+.pvc:hover{border-color:#8ec5ff;transform:translateY(-2px)}
+.pvc .fr{display:block;position:relative;aspect-ratio:9/12;background:#0b0d11 center/cover}
+.pvc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pvc .fr::after{content:"▶";position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:9px;background:rgba(0,0,0,.65);color:#fff}
+.pvc small{display:block;padding:8px 10px;font-size:12px;line-height:1.35;color:var(--ink2)}
+@media(max-width:900px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}}
+@media(max-width:760px){.hls{grid-template-columns:minmax(0,1fr)}.hl{min-height:110px}details.dr>summary{grid-template-columns:minmax(0,1fr) auto}.dsum{grid-column:1/-1;grid-row:2}.mbody{padding:0 14px 16px}details.month>summary{padding:18px}.pvc{width:120px}}
+.note{color:var(--faint);font-size:13px;margin-top:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.day{grid-template-columns:minmax(0,1fr);gap:10px}.day .dt{position:static}.th{width:72px;height:72px}.filters{top:70px}}
+</style></head>
+<body>
+<div class="atmo"></div><div class="rails"><i></i></div>
+<nav class="nav" aria-label="Main"><div class="glass">
+  <a class="brand" href="index.html"><b>K</b><span>Krish</span></a>
+  <a class="tab" href="index.html">Portfolio</a>
+  <a class="tab" href="styles.html">Styles</a>
+  <a class="tab" href="skills.html">Skills</a>
+  <a class="tab" href="worklog.html" aria-current="page">Work log</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <span class="mono"><span class="dot"></span>Work log</span>
+  <h1 class="words">Every day, <em>on the record.</em></h1>
+  <p id="intro">Everything I've worked on: videos, tests, what went wrong, how I fixed it and what I learned. Client details stay private.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section style="padding-top:48px"><div class="wrap">
+  <div class="sec-head"><div><span class="num">01</span><h2>At a glance</h2></div></div>
+  <div class="grid">
+    <article class="glass panel lit"><h3>Work by week</h3><p class="sub">Every piece of work, sorted by type.</p><div id="weeks"></div><div class="legend" id="legend"></div></article>
+    <article class="glass panel lit"><h3>Where my time goes</h3><p class="sub" id="tnote"></p><div class="donut" id="donut"></div></article>
+    <article class="glass panel lit"><h3>Versions until it was right</h3><p class="sub">Each bar is one version. The glowing one is the version that shipped.</p><div class="tries" id="tries"></div></article>
+    <article class="glass panel lit"><h3>What I learned</h3><p class="sub">Lessons from real mistakes, used in every video since.</p><ul class="lessons" id="lessons"></ul></article>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="sec-head"><div><span class="num">02</span><h2>Month by month</h2><p>Open a month for its highlights, then any day to see the work and its videos.</p></div></div>
+  <div class="glass filters" id="filters" role="group" aria-label="Filter by type"></div>
+  <div id="days"></div>
+</div></section>
+
+<footer><div class="wrap"><span id="upd"></span><span>Summaries only. Client names, messages and internal details are never posted.</span></div></footer>
+
+<dialog id="vdlg" aria-labelledby="vt"><div class="glass">
+  <div class="dhead"><h3 id="vt">Video</h3><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="dbody" id="vd"><video controls playsinline preload="metadata"></video></div>
+</div></dialog>
+
+<script src="assets/site.js?v=3ae247a3"></script>
+<script src="assets/fluid.js?v=8917e590"></script>
+<script>
+const W={"start": "2026-11-18", "time": {"from": "2026-11-26", "note": "Active time measured from my Claude chats (pauses over 10 minutes not counted). Work before 26 Nov was on another account, so it is not in this chart.", "parts": [["Making videos", 553], ["Building skills & setup", 280], ["Portfolio & tracking", 283]]}, "entries": [{"d": "2026-11-18", "k": "self", "t": "Log starts", "n": "Everything from here on is recorded."}, {"d": "2026-11-19", "k": "setup", "t": "Set up my work PC", "n": "Installed browser and remote-support apps."}, {"d": "2026-11-19", "k": "skill", "t": "Studied 2 documentary animation skill packs", "n": "Downloaded and read two long-form 2D animation skills to learn how they work."}, {"d": "2026-11-20", "k": "setup", "t": "Installed my design and coding tools", "n": "Canva, VS Code, Node.js, Obsidian and the Claude app."}, {"d": "2026-11-20", "k": "report", "t": "Competitor social media analysis", "n": "Made a report and slide deck comparing how similar brands use social media. Details stay internal."}, {"d": "2026-11-21", "k": "report", "t": "Business understanding report", "n": "Wrote a report on how the business works, to plan content around it. Details stay internal."}, {"d": "2026-11-21", "k": "test", "t": "First AI voiceover test", "n": "Tried an AI voice for demo videos."}, {"d": "2026-11-23", "k": "video", "t": "Private Limited Company explainer", "n": "Animated explainer with AI-designed characters.", "tries": 2, "fix": "Made a second, final cut the same day.", "v": "private-limited-company"}, {"d": "2026-11-23", "k": "design", "t": "Character design sheets", "n": "Created shopkeeper and business-owner characters with pose sheets for future videos."}, {"d": "2026-11-24", "k": "video", "t": "Shopkeeper GST ad", "n": "Turned AI-generated clips into a finished ad, cut to the voiceover.", "v": "shopkeeper-gst-ad-aligned"}, {"d": "2026-11-26", "k": "setup", "t": "Set up video editing skills in Claude", "n": "Installed HyperFrames and Remotion so Claude can build videos from code.", "mins": 49}, {"d": "2026-11-26", "k": "video", "t": "Intro ad: AI clips + sound design", "n": "7 AI clips edited together with sound effects.", "tries": 2, "fix": "Added a music bed after the first version.", "learn": "Plan the music from the start, not after.", "mins": 8, "v": "intro"}, {"d": "2026-11-26", "k": "video", "t": "Motion graphics ad", "n": "Full motion-graphics brand ad.", "mins": 14, "v": "kanakkupillai-motion-ad"}, {"d": "2026-11-26", "k": "video", "t": "Tax filing stickman explainer", "n": "Vertical stickman explainer.", "v": "kanakkupillai-explainer-9x16"}, {"d": "2026-11-26", "k": "video", "t": "Stickman intro", "n": "Short stickman intro.", "v": "stickman-intro"}, {"d": "2026-11-26", "k": "fail", "t": "A test that didn't work", "n": "One test video wasn't good enough, so I dropped it and kept the lesson."}, {"d": "2026-11-27", "k": "video", "t": "Brand film with AI presenter", "n": "AI presenter with animated graphics.", "tries": 2, "fix": "Lips didn't match in places, slowed footage felt odd, SFX too low, graphics one phrase late. All fixed in the final: \"perfect\".", "learn": "Never slow down talking-head clips. Show the face only where the lips truly match.", "mins": 65, "v": "kanakkupillai-brand-film-9x16-final", "star": true}, {"d": "2026-11-27", "k": "video", "t": "Company registration (cut-paper)", "n": "Cut-paper style explainer timed to a voiceover. \"Looks good\".", "mins": 80, "v": "kp-registration", "star": true}, {"d": "2026-11-27", "k": "skill", "t": "Built a motion graphics skill", "n": "Taught Claude a professional motion graphics style, then made an 18-second brand reel with it.", "mins": 38, "v": "kanakkupillai-reel"}, {"d": "2026-11-27", "k": "test", "t": "Crosshatch ink style test", "n": "GST input tax credit in a crosshatch ink look.", "mins": 35, "v": "gst-itc-crosshatch"}, {"d": "2026-11-27", "k": "test", "t": "Motion graphics demo reel", "n": "Practice reel to test motion styles.", "v": "demo-reel"}, {"d": "2026-11-27", "k": "design", "t": "Thumbnail: Compliance made simple", "n": "Designed a video thumbnail."}, {"d": "2026-11-27", "k": "report", "t": "AI video editing tools guide", "n": "Wrote a document listing the AI tools I use for editing."}, {"d": "2026-11-30", "k": "video", "t": "18-second brand reel approved", "n": "The brand reel was approved: \"Looks great\".", "v": "kanakkupillai-reel", "star": true}, {"d": "2026-12-01", "k": "video", "t": "Launch film 16:9", "n": "Wide launch film in motion graphics.", "tries": 2, "fix": "Seconds 5–11 felt slow (same background, little movement), so only that part was reworked.", "learn": "Keep every few seconds moving.", "mins": 42, "v": "kp-launch-video"}, {"d": "2026-12-01", "k": "video", "t": "Launch film with voice", "n": "Launch film with an AI voiceover.", "tries": 2, "fix": "The first voice sounded bad, so I switched to a better one.", "learn": "Test voices before using them.", "mins": 37, "v": "kp-launch-with-voice", "star": true}, {"d": "2026-12-01", "k": "video", "t": "Compliance partner v5", "n": "Vertical brand video.", "v": "kanakkupillai-compliance-partner-v5-9x16"}, {"d": "2026-12-01", "k": "self", "t": "Wrote YouTube video ideas", "n": "Listed ideas for future YouTube videos."}, {"d": "2026-12-02", "k": "video", "t": "Compliance partner v6 and v7", "n": "Two more rounds of improvements on the same video.", "tries": 3, "fix": "Improved v5 into v6, then v7.", "v": "kanakkupillai-compliance-partner-v7-9x16"}, {"d": "2026-12-02", "k": "design", "t": "Thumbnail: Compliance partner", "n": "Designed the thumbnail for the compliance video."}, {"d": "2026-12-02", "k": "skill", "t": "YouTube long-form script writer skill", "n": "Added a skill that writes long YouTube scripts in our style."}, {"d": "2026-12-02", "k": "site", "t": "Built my skills tracker and portfolio site", "n": "A private tracker page plus this public portfolio, updated automatically.", "mins": 86}, {"d": "2026-12-03", "k": "video", "t": "Close Your GST", "n": "Stickman explainer about closing a GST registration.", "tries": 2, "fix": "Made a first cut, then a final.", "v": "kanakkupillai-close-your-gst-9x16-final"}, {"d": "2026-12-03", "k": "test", "t": "Storybook style test", "n": "\"The first coins\" in a storybook cartoon look, after studying a YouTube channel's style.", "mins": 25, "v": "first-coins-storybook-test"}, {"d": "2026-12-03", "k": "design", "t": "Free guide PDF: Closing your GST", "n": "Designed a free downloadable guide."}, {"d": "2026-12-04", "k": "test", "t": "Salary slip TDS (spreadsheet film)", "n": "Tested a spreadsheet-style explainer. \"Looks good\".", "mins": 22, "v": "salary-tds"}, {"d": "2026-12-04", "k": "skill", "t": "Installed brand kit and film style library", "n": "Added the brand kit skill and a library of film styles.", "mins": 47}, {"d": "2026-12-04", "k": "design", "t": "Social media post", "n": "Designed a post for the brand page."}, {"d": "2026-12-05", "k": "site", "t": "Redesigned my portfolio", "n": "New dark glass look, blue ink background, Styles and Skills pages.", "mins": 82}, {"d": "2026-12-05", "k": "design", "t": "Social media post", "n": "Designed another post for the brand page."}, {"d": "2026-12-07", "k": "video", "t": "Myth Buster Monday #1: Company name vs trademark", "n": "First episode of a weekly series. Approved.", "fix": "A random hand twist showed up in one place; fixing it in the next video.", "learn": "Check stickman hands frame by frame.", "mins": 120, "v": "kanakkupillai-myth-buster-monday-01-company-name-vs-trademark", "star": true}, {"d": "2026-12-07", "k": "design", "t": "Thumbnail and free guide: Myth Buster #1", "n": "Thumbnail plus a free guide PDF for the episode."}, {"d": "2026-12-08", "k": "test", "t": "Free Wi-Fi (3D cartoon Short)", "n": "First test of a new 3D cartoon style.", "mins": 12, "v": "free-wifi-short"}, {"d": "2026-12-08", "k": "video", "t": "Where did the profit go?", "n": "Educational 3D cartoon story about keeping shop money and home money apart.", "tries": 2, "fix": "Fixed overlapping objects, hidden faces and a covered phone screen; added soft music and SFX; matched pictures to the words.", "learn": "Make storyboard frames first and check every one before the long render.", "mins": 105, "v": "where-did-the-profit-go-v2", "star": true}, {"d": "2026-12-09", "k": "test", "t": "15-second brand demo with subtle KP branding", "n": "The brand accepted my 3D cartoon style. Made a 15-second demo with KP colours placed naturally on a t-shirt.", "tries": 2, "fix": "Music too loud and a bad sound effect at 4–6 s: replaced with professional SFX and lowered the music. The KP t-shirt design was refitted to the middle.", "learn": "Never speed up or slow down the voice; work to its exact length."}, {"d": "2026-12-09", "k": "skill", "t": "Built the Cartoon Shorts master skill", "n": "Turned the whole cartoon workflow into a reusable skill, with the brand kit kept separate so it works for any topic. Saved privately on GitHub.", "mins": 82}, {"d": "2026-12-09", "k": "design", "t": "Instagram carousel: GST closure", "n": "Designed a carousel plus a brand graphic and a post."}, {"d": "2026-12-09", "k": "site", "t": "Daily portfolio updates", "n": "My portfolio now updates every day after I approve a preview."}], "updated": "Updated 9 December 2026", "vt": {"private-limited-company-explainer": "Private Limited Company explainer", "private-limited-company": "Private Limited Company (final)", "shopkeeper-gst-ad-aligned": "Shopkeeper GST ad", "kanakkupillai-explainer-9x16": "Tax filing stickman explainer", "intro": "Intro ad: AI clips + SFX + music", "stickman-intro": "Stickman intro", "kanakkupillai-motion-ad": "Motion graphics ad", "kanakkupillai-brand-film-9x16": "Brand film (first cut)", "kanakkupillai-brand-film-9x16-final": "Brand film (final)", "kanakkupillai-reel": "18-second brand intro reel", "demo-reel": "Motion graphics demo reel", "kp-registration": "Company registration (cut-paper)", "gst-itc-crosshatch": "GST input tax credit (crosshatch)", "kanakkupillai-compliance-partner-v5-9x16": "Compliance partner v5", "kp-launch-video": "Launch film 16:9", "kp-launch-with-voice": "Launch film with voice", "kanakkupillai-compliance-partner-v6-9x16": "Compliance partner v6", "kanakkupillai-compliance-partner-v7-9x16": "Compliance partner v7", "kanakkupillai-close-your-gst-9x16": "Close Your GST (first cut)", "kanakkupillai-close-your-gst-9x16-final": "Close Your GST (final)", "first-coins-storybook-test": "Storybook style test: the first coins", "salary-tds": "Salary slip TDS (Spreadsheet film test)", "kanakkupillai-myth-buster-monday-01-company-name-vs-trademark": "Myth Buster Monday #1: Company name vs trademark", "free-wifi-short": "Free Wi-Fi (3D cartoon Short)", "where-did-the-profit-go": "Where did the profit go? (first cut)", "where-did-the-profit-go-v2": "Where did the profit go? (final)"}};
+// neon ink palette: electric blues, cyan and violet (no brand colours)
+const KIND={video:["Videos","#3b82ff"],test:["Tests","#9fd4ff"],fail:["Didn't work","#ff5fd2"],skill:["Skills","#22d3ee"],design:["Design","#a78bfa"],
+  report:["Reports","#6366f1"],social:["Reviews & inbox","#f0abfc"],setup:["Setup","#5b6b86"],site:["Portfolio","#c7d2fe"],self:["Self growth","#e0f2fe"]};
+const E=W.entries.slice().sort((a,b)=>a.d<b.d?-1:1);
+const D0=s=>new Date(s+"T00:00:00");
+const fmt=(s,o)=>D0(s).toLocaleDateString("en-GB",o||{day:"numeric",month:"short"});
+$("#upd").textContent=W.updated;
+$("#intro").textContent=`Everything I've worked on since ${fmt(W.start,{day:"numeric",month:"long",year:"numeric"})}: videos, tests, what went wrong, how I fixed it and what I learned. Client details stay private.`;
+
+// key numbers
+const days=new Set(E.filter(e=>e.k!=="self").map(e=>e.d)).size;
+const vids=E.filter(e=>e.k==="video"&&e.v).length;
+const versions=E.reduce((n,e)=>n+(e.tries||((e.k==="video"||e.k==="test")&&e.v?1:0)),0);
+const lessons=E.filter(e=>e.learn);
+const hours=Math.round(W.time.parts.reduce((n,p)=>n+p[1],0)/60);
+$("#kpis").innerHTML=[[days,"days with work logged"],[vids,"finished videos"],[versions,"versions made, tests included"],[lessons.length,"lessons learned from mistakes"],[hours,"hours of hands-on work with Claude"]]
+  .map(([n,l])=>`<div class="glass lit"><b data-count="${n}">${n}</b><span>${l}</span></div>`).join("");
+splitWords($("h1.words"));countUp();
+
+// 1. work by week (stacked bars)
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const monday=s=>{const d=D0(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
+const wk={};E.forEach(e=>{const m=monday(e.d);(wk[m]=wk[m]||{})[e.k]=((wk[m]||{})[e.k]||0)+1});
+const weeks=[];for(let d=D0(monday(W.start)),end=D0(monday(E[E.length-1].d));d<=end;d.setDate(d.getDate()+7))weeks.push(iso(d));
+const kinds=Object.keys(KIND).filter(k=>E.some(e=>e.k===k));
+const max=Math.max(...weeks.map(w=>Object.values(wk[w]||{}).reduce((a,b)=>a+b,0)));
+const CW=520,CH=220,pad=28,bw=Math.min(64,(CW-pad)/weeks.length*.56),step=(CW-pad)/weeks.length;
+let s=`<svg class="ch" viewBox="0 0 ${CW} ${CH+34}" role="img" aria-label="Work items per week">`;
+for(let g=0;g<=max;g+=Math.max(1,Math.ceil(max/4))){const y=CH-g/max*CH;s+=`<line x1="${pad}" x2="${CW}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${pad-8}" y="${y+4}" text-anchor="end">${g}</text>`}
+weeks.forEach((w,i)=>{let y=CH;const x=pad+step*i+(step-bw)/2,tot=Object.values(wk[w]||{}).reduce((a,b)=>a+b,0);
+  s+=`<g class="col"><title>Week of ${fmt(w)}: ${tot} items\n${kinds.filter(k=>(wk[w]||{})[k]).map(k=>KIND[k][0]+": "+wk[w][k]).join("\n")}</title>`;
+  kinds.forEach(k=>{const n=(wk[w]||{})[k]||0;if(!n)return;const h=n/max*CH;y-=h;s+=`<rect class="b" x="${x}" y="${y}" width="${bw}" height="${Math.max(h-2,1)}" rx="3" fill="${KIND[k][1]}"/>`});
+  s+=`<text class="v" x="${x+bw/2}" y="${y-6}" text-anchor="middle">${tot||""}</text><text x="${x+bw/2}" y="${CH+20}" text-anchor="middle">${fmt(w)}</text></g>`});
+$("#weeks").innerHTML=s+"</svg>";
+$("#legend").innerHTML=kinds.map(k=>`<span><i style="background:${KIND[k][1]};box-shadow:0 0 8px ${KIND[k][1]}"></i>${KIND[k][0]}</span>`).join("");
+
+// 2. time donut
+const TC=["#3b82ff","#22d3ee","#a78bfa"],tot=W.time.parts.reduce((n,p)=>n+p[1],0);
+let a0=-Math.PI/2,dn=`<svg viewBox="0 0 120 120" role="img" aria-label="Time split">`;
+W.time.parts.forEach(([l,m],i)=>{const a1=a0+m/tot*Math.PI*2,r=48,large=a1-a0>Math.PI?1:0;
+  dn+=`<path d="M${60+r*Math.cos(a0)} ${60+r*Math.sin(a0)} A${r} ${r} 0 ${large} 1 ${60+r*Math.cos(a1-.02)} ${60+r*Math.sin(a1-.02)}" fill="none" stroke="${TC[i]}" stroke-width="16"><title>${l}: ${Math.round(m/60*10)/10} h</title></path>`;a0=a1});
+dn+=`<text x="60" y="58" text-anchor="middle" style="font:800 22px var(--display);fill:var(--ink)">${Math.round(tot/60)}h</text><text x="60" y="74" text-anchor="middle" style="font:500 8px var(--mono);fill:var(--mute)">SINCE ${fmt(W.time.from).toUpperCase()}</text></svg>`;
+$("#donut").innerHTML=dn+`<ul>${W.time.parts.map(([l,m],i)=>`<li><i style="background:${TC[i]}"></i><div><b>${Math.round(m/tot*100)}% · ${Math.round(m/60*10)/10} h</b><span>${esc(l)}</span></div></li>`).join("")}</ul>`;
+$("#tnote").textContent=W.time.note;
+
+// 3. versions per video
+const tr=E.filter(e=>e.tries>1).sort((a,b)=>b.tries-a.tries||(a.d<b.d?1:-1));
+$("#tries").innerHTML=tr.map(e=>`<div class="tr" title="${esc(e.fix||"")}"><span class="nm">${esc(e.t)}</span><span class="n">${e.tries} versions</span><span class="track">${"<i></i>".repeat(e.tries)}</span></div>`).join("")||'<p class="sub">Nothing yet.</p>';
+
+// 4. lessons
+$("#lessons").innerHTML=lessons.slice().reverse().map(e=>`<li><time>${fmt(e.d)} · ${esc(e.t)}</time>${esc(e.learn)}</li>`).join("");
+
+// day by day
+let cur="all";
+const FILT=[["all","All"],...kinds.map(k=>[k,KIND[k][0]]),["fixed","Fixed"]];
+const ok=e=>cur==="all"||(cur==="fixed"?!!e.fix:e.k===cur);
+const cnt=f=>E.filter(e=>f==="all"||(f==="fixed"?!!e.fix:e.k===f)).length;
+$("#filters").innerHTML=FILT.map(([f,l])=>`<button type="button" data-f="${f}" aria-pressed="${f===cur}">${esc(l)}<em>${cnt(f)}</em></button>`).join("");
+const card=e=>{const K=KIND[e.k]||KIND.self;
+  return `<article class="glass it lit"><div><span class="k" style="color:${K[1]}"><i style="background:${K[1]}"></i>${esc(K[0])}</span><h3>${esc(e.t)}</h3><p>${esc(e.n||"")}</p>
+  ${e.tries||e.fix||e.learn||e.mins?`<dl>${e.tries?`<dt>Versions</dt><dd>${e.tries}</dd>`:""}${e.mins?`<dt>Time</dt><dd>about ${e.mins>=60?Math.floor(e.mins/60)+" h "+(e.mins%60?e.mins%60+" min":""):e.mins+" min"}</dd>`:""}${e.fix?`<dt>Fixed</dt><dd>${esc(e.fix)}</dd>`:""}${e.learn?`<dt>Learned</dt><dd class="lr">${esc(e.learn)}</dd>`:""}</dl>`:""}</div></article>`};
+const thumb=f=>`url('media/${esc(f)}.jpg')`;
+const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
+function draw(){
+  const list=E.filter(ok),filtered=cur!=="all";
+  const months={};list.forEach(e=>{const m=e.d.slice(0,7);(months[m]=months[m]||[]).push(e)});
+  const keys=Object.keys(months).sort().reverse();
+  $("#days").innerHTML=`<div class="months">${keys.map((m,mi)=>{const es=months[m];
+    const byDay={};es.forEach(e=>(byDay[e.d]=byDay[e.d]||[]).push(e));
+    const vids=es.filter(e=>e.v),inM=E.filter(e=>e.v&&e.d.slice(0,7)===m);
+    let stars=inM.filter(e=>e.star).slice(-3);   // highlights are always videos people can watch
+    for(const e of inM.filter(e=>e.k==="video").reverse()){if(stars.length>=3)break;if(!stars.includes(e)&&!stars.some(s=>s.v===e.v))stars.push(e)}
+    stars.sort((a,b)=>a.d<b.d?-1:1);
+    const mname=D0(m+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+    const nl=es.filter(e=>e.learn).length,nd=Object.keys(byDay).length;
+    return `<details class="glass month lit" ${mi===0||filtered?"open":""}><summary>
+      <div class="mh"><h3>${esc(mname)}</h3><div class="mstats"><span class="chip b">${plural(nd,"day")}</span><span class="chip">${plural(es.length,"piece")} of work</span>${vids.length?`<span class="chip">${plural(vids.length,"video")}</span>`:""}${nl?`<span class="chip b">${plural(nl,"lesson")}</span>`:""}</div></div>
+      <span class="pm" aria-hidden="true">+</span>
+      ${vids.length?`<div class="strip">${[...new Set(vids.map(e=>e.v))].slice(-10).reverse().map(f=>`<span style="background-image:${thumb(f)}"></span>`).join("")}</div>`:""}</summary>
+      <div class="mbody">
+      ${!filtered&&stars.length?`<p class="lbl">★ Highlights</p><div class="hls">${stars.map(e=>`<div class="hl" ${e.v?`data-vid="${esc(e.v)}" role="button" tabindex="0" aria-label="Play ${esc(e.t)}"`:""}>${e.v?`<span class="bgv" style="background-image:${thumb(e.v)}"></span>`:""}<small>★ ${fmt(e.d)}</small><b>${esc(e.t)}</b><em>${esc((e.n||"").length>90?e.n.slice(0,88)+"…":e.n||"")}</em></div>`).join("")}</div>`:""}
+      <p class="lbl">Day by day</p><div class="days2">${Object.keys(byDay).sort().reverse().map(d=>{const de=byDay[d],dv=[...new Map(de.filter(e=>e.v).map(e=>[e.v,e])).values()];
+        return `<details class="dr" ${filtered?"open":""}><summary><span class="dd"><b>${fmt(d)}</b><span>${fmt(d,{weekday:"short"})}</span></span>
+          <span class="dsum"><i>${plural(de.length,"thing")}</i>${esc(de.map(e=>e.t).join(" · "))}</span>
+          <span class="dots">${de.map(e=>`<i style="background:${(KIND[e.k]||KIND.self)[1]}" title="${esc((KIND[e.k]||KIND.self)[0])}"></i>`).join("")}</span></summary>
+          <div class="dbody2">${dv.length?`<div class="pvrow">${dv.map(e=>`<button class="pvc" type="button" data-vid="${esc(e.v)}" aria-label="Play ${esc(e.t)}"><span class="fr" style="background-image:${thumb(e.v)}"></span><small>${esc(e.t)}</small></button>`).join("")}</div>`:""}
+          <div class="items">${de.map(card).join("")}</div></div></details>`}).join("")}</div></div></details>`}).join("")}</div>`;
+}
+draw();
+// hover preview: a muted clip plays inside the thumbnail (computer only; phones tap to open)
+if(matchMedia("(hover:hover)").matches){
+  $("#days").addEventListener("mouseover",e=>{const c=e.target.closest(".pvc");if(!c||c.querySelector("video"))return;
+    const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.src=`media/${c.dataset.vid}.mp4`;$(".fr",c).append(v);v.play().catch(()=>{})});
+  $("#days").addEventListener("mouseout",e=>{const c=e.target.closest(".pvc");if(!c||c.contains(e.relatedTarget))return;const v=$("video",c);if(v){v.pause();v.remove()}});
+}
+$("#days").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".hl[data-vid]")){e.preventDefault();e.target.click()}});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.f;$$("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+document.addEventListener("click",e=>{const vb=e.target.closest("[data-vid]");if(!vb)return;const f=vb.dataset.vid;
+  $("#vt").textContent=(W.vt[f]||f);const v=$("#vd video");v.poster=`media/${f}.jpg`;v.src=`media/${f}.mp4`;openDialog($("#vdlg"));v.play().catch(()=>{})});
+</script>
+</body></html>
