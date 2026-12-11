@@ -83,3 +83,47 @@ window.countUp = () => {
     const raf = t => { l.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); };
   document.head.append(s);
 })();
+
+// Netflix-style hover pop-up: rest the mouse on a video card for a moment and a bigger playing preview opens over it.
+(() => {
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const pop = document.createElement("div");
+  pop.className = "hpop"; pop.setAttribute("aria-hidden", "true");
+  pop.innerHTML = '<video muted loop playsinline></video><div class="hcap"><b></b><span>Click to open</span></div>';
+  document.body.appendChild(pop);
+  const vid = pop.querySelector("video"), ttl = pop.querySelector("b");
+  let timer = 0, cur = null;
+  const srcOf = c => {
+    const v = c.querySelector("video[data-src]"); if (v) return v.dataset.src;
+    const th = c.querySelector(".th"); const m = th && /url\(["']?([^"')]+)\.jpg/.exec(th.style.backgroundImage || "");
+    return m ? m[1] + ".mp4" : "";
+  };
+  const poster = c => { const i = c.querySelector(".thumb img:not(.bg)"); if (i) return i.getAttribute("src"); const th = c.querySelector(".th"); const m = th && /url\(["']?([^"')]+)["']?\)/.exec(th.style.backgroundImage || ""); return m ? m[1] : ""; };
+  const hide = () => { clearTimeout(timer); timer = 0; pop.classList.remove("on"); cur = null; vid.pause(); };
+  const show = c => {
+    const src = srcOf(c); if (!src) return;
+    cur = c; ttl.textContent = (c.querySelector(".cap b, .name, h3, b") || c).textContent.trim().slice(0, 90);
+    vid.poster = poster(c); vid.src = src; vid.play().catch(() => {});
+    const r = c.getBoundingClientRect();
+    const portrait = c.matches(".vcard");
+    const w = Math.min(portrait ? 300 : 400, innerWidth - 24);
+    pop.style.width = w + "px";
+    let x = r.left + r.width / 2 - w / 2; x = Math.max(12, Math.min(x, innerWidth - w - 12));
+    pop.style.left = x + "px";
+    const h = Math.min(w * (portrait ? 1.78 : .58) + 62, innerHeight - 24);
+    let y = r.top + r.height / 2 - h / 2; y = Math.max(12, Math.min(y, innerHeight - h - 12));
+    pop.style.top = y + "px"; pop.style.maxHeight = h + "px";
+    pop.classList.add("on");
+  };
+  document.addEventListener("mouseover", e => {
+    if (pop.contains(e.target)) return;
+    const c = e.target.closest && e.target.closest(".card[data-i]");
+    if (c === cur) return;
+    if (!c) { if (cur) hide(); else clearTimeout(timer); return; }
+    hide(); timer = setTimeout(() => show(c), 650);
+  });
+  pop.addEventListener("mouseleave", hide);
+  pop.addEventListener("click", () => { const c = cur; hide(); if (c) c.click(); });
+  addEventListener("scroll", hide, { passive: true });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+})();
